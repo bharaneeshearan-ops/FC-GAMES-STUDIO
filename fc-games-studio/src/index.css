@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply text-text-primary font-sans antialiased;
+    background-color: #171a21;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(102, 192, 244, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 85% 0%, rgba(42, 71, 94, 0.35) 0%, transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(23, 26, 33, 0.6) 0%, transparent 50%),
+      linear-gradient(180deg, #171a21 0%, #1b2838 100%);
+    background-attachment: fixed;
+    background-size: cover;
+  }
+  
+  ::selection {
+    @apply bg-accent/25 text-text-primary;
+  }
+
+  /* Focus rings — visible, Steam-blue, per design system */
+  :focus-visible {
+    outline: 2px solid #66c0f4;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Custom thin light scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+    ::-webkit-scrollbar-thumb {
+    background: #3a4a5c;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4d6178;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface/90 backdrop-blur-glass border border-border shadow-lg;
+  }
+
+  .theme-dark-gray {
+    --tw-bg-primary: #17171a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

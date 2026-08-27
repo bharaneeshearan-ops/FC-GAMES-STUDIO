@@ -1,0 +1,60 @@
+{
+  "name": "fc-games-studio-launcher",
+  "version": "1.0.0",
+  "description": "FC Games Studio desktop launcher — native window + real local game launching",
+  "author": "FC Games Studio",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "dist:all": "electron-builder -mwl"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "dotenv": "^16.4.5",
+    "electron-store": "^8.2.0",
+    "extract-zip": "^2.0.1",
+    "jimp": "^0.22.12",
+    "png-to-ico": "^2.1.8",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.fcgamesstudio.launcher",
+    "productName": "FC Games Studio",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.games"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "icon": "assets/icon.png",
+      "category": "Game"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "preload-main.js",
+      "config.js",
+      "login.html",
+      "assets/**/*",
+      ".env"
+    ]
+  }
+}
